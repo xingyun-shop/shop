@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星云启发</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        .left-section {
+            flex: 1;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .logo {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            width: 36px;
+            height: 36px;
+        }
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            width: 400px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 35px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        .login-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .login-title h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1d2129;
+            margin-right: 12px;
+        }
+        .login-tag {
+            background: #f2f3f5;
+            color: #4e5969;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #f2f3f5;
+        }
+        .tab {
+            padding: 10px 0;
+            margin-right: 32px;
+            font-size: 14px;
+            color: #4e5969;
+            cursor: pointer;
+            position: relative;
+        }
+        .tab.active {
+            color: #165dff;
+            font-weight: 500;
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #165dff;
+            border-radius: 1px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #f7f8fa;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .input-wrapper:focus-within {
+            background: #fff;
+            box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.2);
+        }
+        .input-icon {
+            width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #86909c;
+            font-size: 14px;
+        }
+        .input-wrapper input {
+            flex: 1;
+            height: 40px;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            color: #1d2129;
+            padding-right: 12px;
+        }
+        .input-wrapper input::placeholder {
+            color: #a9aeb8;
+        }
+        .login-btn {
+            width: 100%;
+            height: 40px;
+            background: #165dff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .login-btn:hover {
+            background: #0e42d2;
+        }
+        .login-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+        .login-links a {
+            color: #165dff;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+        .login-links .divider {
+            color: #e5e6eb;
+        }
+        .right-section {
+            flex: 1;
+            background: linear-gradient(135deg, #165dff 0%, #0e42d2 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .right-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .carousel {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .carousel-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 40px;
+        }
+        .carousel-item.active {
+            opacity: 1;
+        }
+        .carousel-text {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+        .carousel-text h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .carousel-text p {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+        .carousel-illustration {
+            width: 320px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: background 0.2s;
+            z-index: 10;
+        }
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .carousel-arrow.prev {
+            left: 24px;
+        }
+        .carousel-arrow.next {
+            right: 24px;
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dot.active {
+            background: #fff;
+            width: 24px;
+            border-radius: 4px;
+        }
+        .footer {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #86909c;
+        }
+        @media (max-width: 900px) {
+            .right-section {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28 18c0-5.5-4.5-10-10-10S8 12.5 8 18c-3 1.5-5 4.5-5 8 0 5 4 9 9 9h14c5 0 9-4 9-9 0-3.5-2-6.5-5-8z" fill="#165dff" opacity="0.1"/>
+                    <path d="M26 20c0-4.4-3.6-8-8-8s-8 3.6-8 8c-2.2 1-3.5 3.2-3.5 5.5 0 3.6 2.9 6.5 6.5 6.5h10c3.6 0 6.5-2.9 6.5-6.5 0-2.3-1.3-4.5-3.5-5.5z" fill="#165dff"/>
+                </svg>
+            </div>
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <div class="login-title">
+                        <h1>欢迎使用星云PRO</h1>
+                        <span class="login-tag">商家登录</span>
+                    </div>
+                    <div class="tabs">
+                        <div class="tab active">账号登录</div>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 14a6 6 0 0 1 12 0H2z" fill="currentColor"/>
+                                    </svg>
+                                </span>
+                                <input type="text" placeholder="请输入用户名" id="username">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M11.5 7h-7V4.5a3.5 3.5 0 0 1 7 0V7zM3 7h10v6H3V7z" stroke="currentColor" stroke-width="1.2" fill="none"/>
+                                    </svg>
+                                </span>
+                                <input type="password" placeholder="请输入密码" id="password">
+                            </div>
+                        </div>
+                        <button type="submit" class="login-btn">立即登录</button>
+                    </form>
+                    <div class="login-links">
+                        <a href="#">忘记密码</a>
+                        <span class="divider">|</span>
+                        <a href="register.html">注册商家</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                Copyright © 星云PRO All Rights Reserved
+            </div>
+        </div>
+        <div class="right-section">
+            <div class="carousel">
+                <div class="carousel-item active">
+                    <div class="carousel-text">
+                        <h2>虚拟商品营销/销售一体化</h2>
+                        <p>独特营销系统协助您销量暴增</p>
+                    </div>
+                    <div class="carousel-illustration">
+                        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="150" cy="260" rx="60" ry="10" fill="rgba(0,0,0,0.1)"/>
+                            <path d="M120 180 Q150 160 180 180 L185 230 Q150 240 115 230 Z" fill="#4080ff"/>
+                            <path d="M100 220 Q150 200 200 220 L210 260 Q150 270 90 260 Z" fill="#00c2b0"/>
+                            <circle cx="150" cy="145" r="22" fill="#1d2129"/>
+                            <path d="M128 140 Q130 115 150 118 Q170 115 172 140 Q165 130 150 132 Q135 130 128 140" fill="#1d2129"/>
+                            <path d="M115 185 Q90 195 85 215" stroke="#1d2129" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            <path d="M185 185 Q210 170 230 155" stroke="#1d2129" stroke-width="6" stroke-linecap="round" fill="none"/>
+                            <rect x="225" y="130" width="40" height="30" rx="4" fill="#fff"/>
+                            <rect x="230" y="138" width="20" height="3" rx="1" fill="#4080ff"/>
+                            <circle cx="255" cy="142" r="6" fill="#ffb400"/>
+                            <path d="M80 120 Q70 100 90 90 Q100 110 90 130 Q85 125 80 120" fill="#4080ff" opacity="0.6"/>
+                            <path d="M60 160 Q50 140 70 130 Q80 150 70 170 Q65 165 60 160" fill="#fff" opacity="0.5"/>
+                            <path d="M230 90 Q220 70 240 60 Q250 80 240 100 Q235 95 230 90" fill="#fff" opacity="0.4"/>
+                            <path d="M250 180 L265 180 M265 180 L258 173 M265 180 L258
